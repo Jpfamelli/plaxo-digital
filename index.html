@@ -17,9 +17,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 
   <script type="application/ld+json">
   {
@@ -68,7 +70,7 @@
   </script>
 </head>
 <body>
-  <script>document.body.classList.add('js');</script>
+  <a class="skip-link" href="#topo">Pular para o conteúdo</a>
 
   <!-- preloader -->
   <div class="preloader" id="preloader" aria-hidden="true">
@@ -156,8 +158,8 @@
       <!-- foto do Simôa no escritório -->
       <div class="hero-photo" aria-hidden="true">
         <div class="hp-glow"></div>
-        <img src="assets/simoa.jpg" alt="" class="hp-ghost" draggable="false">
-        <img src="assets/simoa-cut.png" alt="" id="heroPhoto" draggable="false">
+        <img src="assets/simoa.jpg" alt="" class="hp-ghost" width="640" height="640" draggable="false">
+        <img src="assets/simoa-cut.png" alt="" id="heroPhoto" width="640" height="640" draggable="false">
         <svg class="hp-vetor" viewBox="0 0 300 220" fill="none">
           <path class="hv-line" d="M8 208 L64 166 L102 184 L158 108 L198 130 L282 20"/>
           <path class="hv-head" d="M282 20 L254 26 M282 20 L278 48"/>
@@ -233,31 +235,31 @@
         </header>
 
         <ul class="svc-index">
-          <li class="svc reveal" data-cursor>
+          <li class="svc reveal">
             <span class="svc-n">01</span>
             <h3 class="svc-name">Gestão de Tráfego Pago</h3>
             <p class="svc-desc">Meta, Google e TikTok Ads com criativos próprios e otimização diária de custo por lead.</p>
             <span class="svc-arrow">→</span>
           </li>
-          <li class="svc reveal" data-cursor>
+          <li class="svc reveal">
             <span class="svc-n">02</span>
             <h3 class="svc-name">Consultoria Comercial</h3>
             <p class="svc-desc">Processo de vendas, scripts, CRM e rotina de follow-up para o time fechar mais.</p>
             <span class="svc-arrow">→</span>
           </li>
-          <li class="svc reveal" data-cursor>
+          <li class="svc reveal">
             <span class="svc-n">03</span>
             <h3 class="svc-name">Redes Sociais</h3>
             <p class="svc-desc">Linha editorial e presença digital que sustentam a venda antes da primeira conversa.</p>
             <span class="svc-arrow">→</span>
           </li>
-          <li class="svc reveal" data-cursor>
+          <li class="svc reveal">
             <span class="svc-n">04</span>
             <h3 class="svc-name">Gestão de Marketplaces</h3>
             <p class="svc-desc">Operação e anúncios em Mercado Livre, Shopee e Amazon, do cadastro à escala.</p>
             <span class="svc-arrow">→</span>
           </li>
-          <li class="svc reveal" data-cursor>
+          <li class="svc reveal">
             <span class="svc-n">05</span>
             <h3 class="svc-name">Marketing &amp; Vendas 360°</h3>
             <p class="svc-desc">Estratégia integrada da atração ao fechamento — marketing trabalhando para o comercial.</p>
@@ -512,7 +514,7 @@
               </div>
             </div>
             <button type="submit" class="btn btn-solid btn-form" data-magnetic data-cursor data-spark>Quero mais informações <span>→</span></button>
-            <p class="form-note" id="formNote">Ao enviar, você continua a conversa direto no nosso WhatsApp.</p>
+            <p class="form-note" id="formNote" role="status" aria-live="polite">Ao enviar, você continua a conversa direto no nosso WhatsApp.</p>
           </form>
         </div>
       </div>
@@ -530,25 +532,25 @@
         <h2 class="ch-h2" data-blur>Nossos resultados <span class="tx-green">falam por nós</span></h2>
 
         <div class="cases">
-          <article class="case reveal" data-tilt data-cursor>
+          <article class="case reveal" data-tilt>
             <span class="case-tag">E-commerce // Moda</span>
             <strong class="case-num" data-count="3" data-suffix="x">3x</strong>
             <p>vendas em 4 meses combinando tráfego pago e reestruturação da oferta.</p>
             <span class="case-cli">Loja de moda feminina — SP</span>
           </article>
-          <article class="case reveal" data-tilt data-cursor>
+          <article class="case reveal" data-tilt>
             <span class="case-tag">Saúde // Clínica</span>
             <strong class="case-num" data-count="40" data-prefix="+R$" data-suffix="k">+R$40k</strong>
             <p>de faturamento mensal adicionado com captação de pacientes via Meta Ads.</p>
             <span class="case-cli">Clínica de estética — Alphaville</span>
           </article>
-          <article class="case reveal" data-tilt data-cursor>
+          <article class="case reveal" data-tilt>
             <span class="case-tag">Varejo // Casa</span>
             <strong class="case-num" data-count="38" data-prefix="-" data-suffix="%">-38%</strong>
             <p>no custo por lead depois da troca de criativos e do funil de WhatsApp.</p>
             <span class="case-cli">Rede de varejo — Grande SP</span>
           </article>
-          <article class="case reveal" data-tilt data-cursor>
+          <article class="case reveal" data-tilt>
             <span class="case-tag">Educação // Cursos</span>
             <strong class="case-num" data-count="5.1" data-decimals="1" data-suffix="x">5,1x</strong>
             <p>de ROAS em campanha de matrículas com processo comercial estruturado.</p>
@@ -827,7 +829,7 @@
           </div>
 
           <figure class="about-photo reveal" data-tilt data-cursor>
-            <img src="assets/simoa.jpg" alt="Mateus Simôa, fundador da PLAXO Digital, sorrindo no escritório" loading="lazy" draggable="false">
+            <img src="assets/simoa.jpg" alt="Mateus Simôa, fundador da PLAXO Digital, sorrindo no escritório" width="640" height="640" loading="lazy" draggable="false">
             <figcaption>
               <span class="ap-name">Mateus Simôa</span>
               <span class="ap-role" data-decrypt>FUNDADOR — PLAXO DIGITAL</span>
@@ -849,45 +851,45 @@
         <h2 class="ch-h2" data-blur>O que todo mundo pergunta <span class="tx-green">antes de acelerar</span></h2>
 
         <div class="faq-list reveal">
-          <details class="faq" name="faq">
+          <details class="faq">
             <summary data-cursor><span class="faq-n">01</span>O que a PLAXO Digital faz, exatamente?<i class="faq-x"></i></summary>
             <div class="faq-a"><p>Gestão de tráfego pago (Meta, Google e TikTok Ads), consultoria comercial,
               redes sociais, marketplaces e estratégia 360°. Em uma frase: marketing trabalhando
               para o seu comercial vender mais.</p></div>
           </details>
-          <details class="faq" name="faq">
+          <details class="faq">
             <summary data-cursor><span class="faq-n">02</span>O diagnóstico gratuito é gratuito mesmo?<i class="faq-x"></i></summary>
             <div class="faq-a"><p>Sim. Você recebe uma análise da situação atual e um plano de ação estratégico
               sem custo e sem compromisso. Se fizer sentido seguir junto, aí sim apresentamos uma proposta.</p></div>
           </details>
-          <details class="faq" name="faq">
+          <details class="faq">
             <summary data-cursor><span class="faq-n">03</span>Em quanto tempo vejo resultado?<i class="faq-x"></i></summary>
             <div class="faq-a"><p>Os primeiros leads costumam chegar nas primeiras semanas de campanha.
               Consistência e previsibilidade se constroem entre 60 e 90 dias, dependendo do ponto
               de partida da sua empresa.</p></div>
           </details>
-          <details class="faq" name="faq">
+          <details class="faq">
             <summary data-cursor><span class="faq-n">04</span>Nunca investi em anúncios. Posso começar do zero?<i class="faq-x"></i></summary>
             <div class="faq-a"><p>Pode — e é até mais comum do que parece. Estruturamos tudo: conta de anúncios,
               pixel, criativos e funil de atendimento. Quem já investe passa por uma auditoria completa antes.</p></div>
           </details>
-          <details class="faq" name="faq">
+          <details class="faq">
             <summary data-cursor><span class="faq-n">05</span>Quanto preciso investir em tráfego?<i class="faq-x"></i></summary>
             <div class="faq-a"><p>O valor é definido no diagnóstico, de acordo com o faturamento e a meta da
               empresa. Trabalhamos com orçamentos realistas para pequenas e médias empresas — o plano
               cresce junto com o resultado.</p></div>
           </details>
-          <details class="faq" name="faq">
+          <details class="faq">
             <summary data-cursor><span class="faq-n">06</span>Vocês atendem o meu segmento?<i class="faq-x"></i></summary>
             <div class="faq-a"><p>Atendemos e-commerce, varejo, saúde, educação, moda, restaurantes, tecnologia,
               construção e outros. O Método VETOR se adapta ao seu mercado já no diagnóstico.</p></div>
           </details>
-          <details class="faq" name="faq">
+          <details class="faq">
             <summary data-cursor><span class="faq-n">07</span>Atendem empresas fora de São Paulo?<i class="faq-x"></i></summary>
             <div class="faq-a"><p>Sim. A sede fica em Alphaville, Barueri, mas atendemos o Brasil inteiro e
               também empresas nos EUA, com operação 100% remota quando necessário.</p></div>
           </details>
-          <details class="faq" name="faq">
+          <details class="faq">
             <summary data-cursor><span class="faq-n">08</span>Existe contrato de fidelidade?<i class="faq-x"></i></summary>
             <div class="faq-a"><p>Trabalhamos com contratos claros e sem pegadinha. O que renova o contrato
               é o resultado no seu caixa — não multa.</p></div>
@@ -996,8 +998,8 @@
     <div class="wrap footer-bottom">
       <p>© 2026 PLAXO Digital — CNPJ 41.440.354/0001-34 — todos os direitos reservados</p>
       <nav class="footer-links" aria-label="Links legais">
-        <a href="#" data-cursor>Termos de uso</a>
-        <a href="#" data-cursor>Política de privacidade</a>
+        <a href="termos.html" data-cursor>Termos de uso</a>
+        <a href="privacidade.html" data-cursor>Política de privacidade</a>
       </nav>
     </div>
   </footer>
