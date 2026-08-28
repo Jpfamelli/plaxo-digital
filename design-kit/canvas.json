@@ -1,0 +1,14 @@
+{
+  "artboards": [
+    { "file": "FundoHero.dc.html", "x": 0, "y": 0, "w": 1440, "h": 760, "title": "Fundo do Hero" },
+    { "file": "Story.dc.html", "x": 1560, "y": 0, "w": 1080, "h": 1920, "title": "Story — Diagnóstico" },
+    { "file": "Main.dc.html", "x": 0, "y": 900, "w": 1080, "h": 1080, "title": "Post — Case" },
+    { "file": "PostDica.dc.html", "x": 1180, "y": 2060, "w": 1080, "h": 1080, "title": "Post — Dica" },
+    { "file": "Virada.dc.html", "x": 0, "y": 3300, "w": 1200, "h": 520, "title": "A Virada — animação" }
+  ],
+  "annotations": [
+    { "id": "kit-nota", "x": 0, "y": -160, "w": 480, "text": "Kit visual PLAXO Digital — mesmos tokens do site:\npreto quente #0d0b07 · verde #00E5A0 (gradiente #9cffdf→#00bd87)\nPlus Jakarta Sans 800 + IBM Plex Mono · hairlines · labels //\nExporte cada prancha em PNG para usar no feed." },
+    { "id": "virada-nota", "x": 1280, "y": 3300, "w": 400, "text": "A Virada — loop de 12s:\nempreendedor cheio de probleminhas → encontra a PLAXO →\nproblemas estouram e o lucro sobe.\nA mesma cena roda no site, antes do formulário." }
+  ],
+  "launch": { "view": "canvas" }
+}
