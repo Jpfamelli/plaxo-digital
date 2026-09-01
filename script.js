@@ -26,7 +26,8 @@
   function finishIntro() {
     if (document.body.classList.contains("intro-done")) return;
     document.body.classList.add("intro-done");
-    setTimeout(function () { document.body.classList.add("intro-gone"); }, 900);
+    /* a cortina de 5 painéis leva ~.9s com os delays escalonados */
+    setTimeout(function () { document.body.classList.add("intro-gone"); }, 1150);
   }
 
   if (reducedMotion) {
@@ -85,11 +86,14 @@
   /* ---------- navbar: blur + barra de progresso ---------- */
   var nav = document.getElementById("nav");
   var navProgress = document.getElementById("navProgress");
+  var railBar = document.getElementById("railBar");
   function onNavScroll() {
     nav.classList.toggle("scrolled", window.scrollY > 30);
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
-    navProgress.style.transform = "scaleX(" + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ")";
+    var prog = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    navProgress.style.transform = "scaleX(" + prog + ")";
+    if (railBar) railBar.style.transform = "scaleY(" + prog + ")";
   }
   window.addEventListener("scroll", onNavScroll, { passive: true });
   onNavScroll();
@@ -504,7 +508,7 @@
     document.fonts.ready.then(velBuild);
   }
 
-  var lastScrollY = window.scrollY, scrollVel = 0;
+  var lastScrollY = window.scrollY, scrollVel = 0, skewCur = 0, skewOn = false;
 
   /* seções que só trabalham quando visíveis (bateria do celular agradece) */
   var purposeVisible = true;
@@ -518,9 +522,107 @@
     }, { threshold: 0 });
     [purposeSec, document.querySelector(".strip"),
       document.getElementById("depoTrack"), document.getElementById("instaTrack"),
-      document.querySelector(".local-map")].forEach(function (el) {
+      document.querySelector(".local-map"), document.querySelector(".final-marq")].forEach(function (el) {
         if (el) offObs.observe(el);
       });
+  }
+
+  /* ---------- manifesto: palavras acendem conforme o scroll ---------- */
+  var mani = document.getElementById("mani");
+  var maniWords = [], maniVisible = false, maniProg = -1;
+  if (mani && !reducedMotion) {
+    (function () {
+      function splitInto(node, hi) {
+        var frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+          var s = document.createElement("span");
+          s.className = "mw" + (hi ? " mw-hi" : "");
+          s.textContent = part;
+          maniWords.push(s);
+          frag.appendChild(s);
+        });
+        node.parentNode.replaceChild(frag, node);
+      }
+      Array.prototype.slice.call(mani.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) splitInto(n, false);
+        else if (n.nodeType === 1 && n.tagName === "EM") {
+          Array.prototype.slice.call(n.childNodes).forEach(function (t) {
+            if (t.nodeType === 3) splitInto(t, true);
+          });
+        }
+      });
+      mani.classList.add("armed");
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) { maniVisible = e.isIntersecting; });
+        }, { rootMargin: "12% 0px" }).observe(mani);
+      } else { maniVisible = true; }
+    })();
+  }
+  function maniTick() {
+    if (!maniVisible || !maniWords.length) return;
+    var r = mani.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var p = Math.max(0, Math.min(1, (vh * 0.88 - r.top) / (vh * 0.55)));
+    if (Math.abs(p - maniProg) < 0.002) return;
+    maniProg = p;
+    var n = maniWords.length;
+    for (var i = 0; i < n; i++) {
+      var w = Math.max(0, Math.min(1, p * (n + 3) - i));
+      maniWords[i].style.opacity = (0.13 + w * 0.87).toFixed(3);
+    }
+  }
+
+  /* ---------- trilho de capítulos ---------- */
+  var railNum = document.getElementById("railNum"), railName = document.getElementById("railName");
+  if (railNum && railName && "IntersectionObserver" in window) {
+    var railObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        railNum.textContent = e.target.getAttribute("data-rail-num");
+        railName.textContent = e.target.getAttribute("data-rail-name");
+      });
+    }, { rootMargin: "-42% 0px -52% 0px" });
+    var railExtra = { manifesto: "Manifesto", virada: "A Virada", final: "Aceleração" };
+    document.querySelectorAll("main > section, main > .strip").forEach(function (sec) {
+      var numEl = sec.querySelector(".ch-num"), nameEl = sec.querySelector(".ch-title");
+      var num = numEl ? numEl.textContent.trim() : "//";
+      var name = nameEl ? nameEl.textContent.trim()
+        : (railExtra[sec.id] || (sec.classList.contains("hero") ? "Início" : null));
+      if (sec.classList.contains("hero")) num = "S.00";
+      if (!name) return;
+      sec.setAttribute("data-rail-num", num);
+      sec.setAttribute("data-rail-name", name);
+      railObs.observe(sec);
+    });
+  }
+
+  /* ---------- etiqueta que segue o cursor nos serviços ---------- */
+  var svcIndex = document.getElementById("svcIndex"), svcTag = document.getElementById("svcTag");
+  if (svcIndex && svcTag && finePointer && !reducedMotion) {
+    svcIndex.addEventListener("mousemove", function (e) {
+      var li = e.target.closest ? e.target.closest(".svc") : null;
+      if (!li) { svcTag.classList.remove("on"); return; }
+      svcTag.textContent = li.getAttribute("data-tag") || "";
+      svcTag.style.transform = "translate(" + (e.clientX + 22) + "px," + (e.clientY - 36) + "px) rotate(-2deg)";
+      svcTag.classList.add("on");
+    });
+    svcIndex.addEventListener("mouseleave", function () { svcTag.classList.remove("on"); });
+  }
+
+  /* ---------- relógio vivo de Alphaville no rodapé ---------- */
+  var footClock = document.getElementById("footClock");
+  if (footClock) {
+    var clockTick = function () {
+      try {
+        footClock.textContent = "ALPHAVILLE — " + new Date().toLocaleTimeString("pt-BR",
+          { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" }) + " BRT";
+      } catch (err) { footClock.textContent = "ALPHAVILLE — SP"; }
+    };
+    clockTick();
+    setInterval(clockTick, 30000);
   }
 
   /* ---------- laço mestre de animação ---------- */
@@ -537,6 +639,17 @@
       var dy = window.scrollY - lastScrollY;
       lastScrollY = window.scrollY;
       scrollVel += (dy - scrollVel) * 0.1;
+      /* inclinação das esteiras pela velocidade */
+      var skTarget = Math.max(-4, Math.min(4, scrollVel * 0.22));
+      skewCur += (skTarget - skewCur) * 0.12;
+      if (Math.abs(skewCur) > 0.02) {
+        document.documentElement.style.setProperty("--skew", skewCur.toFixed(2) + "deg");
+        skewOn = true;
+      } else if (skewOn) {
+        document.documentElement.style.setProperty("--skew", "0deg");
+        skewOn = false;
+      }
+      maniTick();
       if (purposeVisible) {
         velState.forEach(function (s) {
           if (!s.half) return;

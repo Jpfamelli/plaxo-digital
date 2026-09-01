@@ -29,7 +29,7 @@
     rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
 
   <script type="application/ld+json">
   {
@@ -86,6 +86,7 @@
 
   <!-- preloader -->
   <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-panels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="pre-inner">
       <div class="pre-logo">
         <svg class="pre-sym" viewBox="0 0 100 100" aria-hidden="true"><path class="ps-arc" d="M0 100 L0 38 Q0 0 38 0 L100 0 L100 26 L38 26 Q26 26 26 38 L26 100 Z"/><rect class="ps-sq" x="72" y="72" width="28" height="28"/></svg>
@@ -131,11 +132,11 @@
         </span>
       </a>
       <nav class="nav-links" aria-label="Navegação principal">
-        <a href="#servicos" data-cursor>Serviços</a>
-        <a href="#como-funciona" data-cursor>Como funciona</a>
-        <a href="#cases" data-cursor>Cases</a>
-        <a href="#quem-somos" data-cursor>Quem somos</a>
-        <a href="#faq" data-cursor>FAQ</a>
+        <a href="#servicos" data-cursor><span class="rt" data-t="Serviços">Serviços</span></a>
+        <a href="#como-funciona" data-cursor><span class="rt" data-t="Como funciona">Como funciona</span></a>
+        <a href="#cases" data-cursor><span class="rt" data-t="Cases">Cases</span></a>
+        <a href="#quem-somos" data-cursor><span class="rt" data-t="Quem somos">Quem somos</span></a>
+        <a href="#faq" data-cursor><span class="rt" data-t="FAQ">FAQ</span></a>
       </nav>
       <a href="#diagnostico" class="btn btn-solid btn-nav" data-magnetic data-cursor>Diagnóstico gratuito</a>
       <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" data-cursor>
@@ -260,6 +261,16 @@
       </div>
     </div>
 
+    <!-- ============ MANIFESTO (palavra a palavra no scroll) ============ -->
+    <section class="manifesto" id="manifesto">
+      <div class="wrap">
+        <span class="mani-tag" data-decrypt>// Manifesto</span>
+        <p class="mani" id="mani">Post bonito não paga boleto. A PLAXO constrói <em>máquinas de venda</em>:
+          estratégia, criativo, tráfego e processo comercial puxando na mesma direção —
+          até crescer deixar de ser sorte e virar <em>rotina</em>.</p>
+      </div>
+    </section>
+
     <!-- ============ S.01 SERVIÇOS ============ -->
     <section class="chapter" id="servicos" data-vetor-node>
       <div class="wrap">
@@ -269,38 +280,39 @@
           <span class="ch-note">cinco frentes, uma operação</span>
         </header>
 
-        <ul class="svc-index">
-          <li class="svc reveal">
+        <ul class="svc-index" id="svcIndex">
+          <li class="svc reveal" data-tag="META · GOOGLE · TIKTOK ADS">
             <span class="svc-n">01</span>
             <h3 class="svc-name">Gestão de Tráfego Pago</h3>
             <p class="svc-desc">Meta, Google e TikTok Ads com criativos próprios e otimização diária de custo por lead.</p>
             <span class="svc-arrow">→</span>
           </li>
-          <li class="svc reveal">
+          <li class="svc reveal" data-tag="SCRIPTS · CRM · FOLLOW-UP">
             <span class="svc-n">02</span>
             <h3 class="svc-name">Consultoria Comercial</h3>
             <p class="svc-desc">Processo de vendas, scripts, CRM e rotina de follow-up para o time fechar mais.</p>
             <span class="svc-arrow">→</span>
           </li>
-          <li class="svc reveal">
+          <li class="svc reveal" data-tag="CONTEÚDO · EDITORIAL · AUTORIDADE">
             <span class="svc-n">03</span>
             <h3 class="svc-name">Redes Sociais</h3>
             <p class="svc-desc">Linha editorial e presença digital que sustentam a venda antes da primeira conversa.</p>
             <span class="svc-arrow">→</span>
           </li>
-          <li class="svc reveal">
+          <li class="svc reveal" data-tag="MERCADO LIVRE · SHOPEE · AMAZON">
             <span class="svc-n">04</span>
             <h3 class="svc-name">Gestão de Marketplaces</h3>
             <p class="svc-desc">Operação e anúncios em Mercado Livre, Shopee e Amazon, do cadastro à escala.</p>
             <span class="svc-arrow">→</span>
           </li>
-          <li class="svc reveal">
+          <li class="svc reveal" data-tag="DA ATRAÇÃO AO FECHAMENTO">
             <span class="svc-n">05</span>
             <h3 class="svc-name">Marketing &amp; Vendas 360°</h3>
             <p class="svc-desc">Estratégia integrada da atração ao fechamento — marketing trabalhando para o comercial.</p>
             <span class="svc-arrow">→</span>
           </li>
         </ul>
+        <div class="svc-tag" id="svcTag" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -1000,6 +1012,12 @@
 
     <!-- ============ CTA FINAL ============ -->
     <section class="final" id="final">
+      <div class="final-marq" aria-hidden="true">
+        <div class="fm-row">
+          <span>DIAGNÓSTICO GRATUITO → DIAGNÓSTICO GRATUITO → DIAGNÓSTICO GRATUITO → DIAGNÓSTICO GRATUITO → </span>
+          <span>DIAGNÓSTICO GRATUITO → DIAGNÓSTICO GRATUITO → DIAGNÓSTICO GRATUITO → DIAGNÓSTICO GRATUITO → </span>
+        </div>
+      </div>
       <div class="wrap final-wrap">
         <p class="eyebrow reveal" data-decrypt>// Última chamada</p>
         <h2 class="final-h reveal">Pronto para<br><span class="tx-green">acelerar?</span></h2>
@@ -1011,8 +1029,16 @@
 
   </main>
 
+  <!-- trilho de capítulos (desktop) -->
+  <div class="rail" aria-hidden="true">
+    <span class="rail-num" id="railNum">S.00</span>
+    <span class="rail-line"><i id="railBar"></i></span>
+    <span class="rail-name" id="railName">Início</span>
+  </div>
+
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
+    <span class="foot-water" aria-hidden="true">PLAXO</span>
     <div class="wrap footer-top">
       <div class="footer-brand">
         <a href="#topo" class="logo" data-cursor aria-label="PLAXO Digital — voltar ao topo">
@@ -1048,6 +1074,11 @@
         <a href="https://www.facebook.com/Ag%C3%AAncia-Plaxo-110703504976393/" target="_blank" rel="noopener" data-cursor>Facebook — Agência Plaxo</a>
         <a href="#localizacao" data-cursor>Alphaville, Barueri — SP</a>
       </div>
+    </div>
+    <div class="wrap foot-live">
+      <span id="footClock">ALPHAVILLE — SP</span>
+      <span class="foot-coord">23°30′S · 46°51′W</span>
+      <a class="toTop" href="#topo" data-magnetic data-cursor aria-label="Voltar ao topo">↑</a>
     </div>
     <div class="wrap footer-bottom">
       <p>© 2026 PLAXO Digital — CNPJ 41.440.354/0001-34 — todos os direitos reservados</p>
