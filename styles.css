@@ -1439,3 +1439,96 @@ body.js .faq[open] .faq-a { max-height: var(--faq-h, 300px); }
   .foot-live { padding-bottom: 10px; }
   .toTop { margin-left: 0; }
 }
+
+/* ============================================================
+   v6 — mobile nível app + tipografia display + background
+   ============================================================ */
+
+/* tipografia display: Bricolage Grotesque nos momentos grandes */
+:root { --font-h: "Bricolage Grotesque", "Plus Jakarta Sans", "Segoe UI", sans-serif; }
+.hero h1, .ch-h2, .final-h, .met-name, .mani, .num strong,
+.vel-inner span, .mt-letter, .fm-row span, .foot-water, .step3 h3,
+.met-steps h3, .svc-name { font-family: var(--font-h); }
+.hero h1 { letter-spacing: -.015em; }
+.svc-name, .met-steps h3, .step3 h3 { letter-spacing: .01em; }
+
+/* background com mais camadas: malha de pontos + aurora menta */
+.atmo::after { content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(242, 238, 228, .055) 1px, transparent 1.4px);
+  background-size: 38px 38px;
+  -webkit-mask-image: radial-gradient(ellipse 100% 90% at 50% 0%, #000, transparent 78%);
+  mask-image: radial-gradient(ellipse 100% 90% at 50% 0%, #000, transparent 78%); }
+.glow-b { background: radial-gradient(circle, rgba(214, 163, 92, .09), transparent 65%); }
+.glow-c { background: radial-gradient(circle, rgba(20, 243, 201, .085), transparent 65%); }
+.glow-d { width: 40vw; height: 40vw; left: 28vw; top: 34vh;
+  background: radial-gradient(circle, rgba(20, 243, 201, .055), transparent 65%); }
+@media (prefers-reduced-motion: no-preference) {
+  .glow-c { animation: drift 42s ease-in-out infinite alternate; }
+  .glow-d { animation: drift 31s ease-in-out infinite alternate-reverse; }
+}
+.manifesto { overflow: hidden; }
+.manifesto::before { content: ""; position: absolute; left: -12%; top: 8%;
+  width: 55vw; height: 55vw; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(20, 243, 201, .07), transparent 62%);
+  filter: blur(50px); }
+
+/* toque de app: sem highlight azul + squash nos cartões */
+* { -webkit-tap-highlight-color: transparent; }
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .btn:active { transform: scale(.96); transition: transform .1s; }
+  .depo:active, .ipost:active, .acard:active, .step3:active { transform: scale(.97); transition: transform .12s; }
+  .appbar a:active svg { transform: scale(.8); }
+}
+
+/* barra de app inferior (mobile) */
+.appbar { position: fixed; left: 12px; right: 12px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 98;
+  display: none; align-items: stretch; height: 62px; padding: 0 6px;
+  background: rgba(19, 16, 10, .8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--line-2); border-radius: 22px;
+  box-shadow: 0 16px 44px rgba(0, 0, 0, .5); transition: transform .35s cubic-bezier(.7, 0, .2, 1); }
+@media (max-width: 1023px) { .appbar { display: flex; } }
+.mobmenu.open ~ .appbar { transform: translateY(180%); }
+.appbar a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; color: var(--mut); font-family: var(--font-m); font-size: 8.5px;
+  letter-spacing: .12em; text-transform: uppercase; transition: color .3s; }
+.appbar a svg { width: 21px; height: 21px; fill: none; stroke: currentColor;
+  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+.appbar a.on { color: var(--green); }
+.ab-cta { flex: 0 0 auto; align-self: center; width: 54px; height: 54px; margin: 0 6px;
+  border-radius: 50%; transform: translateY(-16px); position: relative;
+  background: linear-gradient(135deg, #14f3c9, #00e5a0 58%, #00bd87);
+  box-shadow: 0 10px 26px rgba(0, 229, 160, .38); color: var(--green-ink) !important; }
+.ab-cta svg { fill: currentColor !important; stroke: none !important; width: 23px; height: 23px; }
+.ab-cta::after { content: ""; position: absolute; inset: -1px; border-radius: 50%;
+  border: 1px solid rgba(20, 243, 201, .55); }
+@media (prefers-reduced-motion: no-preference) {
+  .ab-cta::after { animation: abPing 2.8s ease-out infinite; }
+  @keyframes abPing {
+    0% { opacity: .8; transform: scale(1); }
+    70%, 100% { opacity: 0; transform: scale(1.5); }
+  }
+}
+
+/* nav do topo se esconde ao rolar pra baixo (padrão de app, só mobile) */
+.nav { transition: background-color .4s, border-color .4s, backdrop-filter .4s, transform .4s cubic-bezier(.7, 0, .2, 1); }
+@media (max-width: 1023px) { .nav.nav-hide { transform: translateY(-101%); } }
+
+/* mobile: carrossel de swipe com imã (substitui a esteira automática) */
+@media (max-width: 1023px) and (pointer: coarse) {
+  .depo-track, .insta-track { overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .depo-track::-webkit-scrollbar, .insta-track::-webkit-scrollbar { display: none; }
+  .depo, .ipost { scroll-snap-align: center; }
+  .depo-row, .insta-row { padding-right: 24px; }
+}
+
+/* espaço para a barra de app */
+@media (max-width: 1023px) {
+  .hero { padding-bottom: 138px; }
+  .wa-float { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
+  .footer-bottom { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 560px) {
+  .wa-float { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+}

@@ -87,13 +87,24 @@
   var nav = document.getElementById("nav");
   var navProgress = document.getElementById("navProgress");
   var railBar = document.getElementById("railBar");
+  var lastNavY = 0;
   function onNavScroll() {
-    nav.classList.toggle("scrolled", window.scrollY > 30);
+    var y = window.scrollY;
+    nav.classList.toggle("scrolled", y > 30);
     var doc = document.documentElement;
     var max = doc.scrollHeight - window.innerHeight;
-    var prog = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    var prog = max > 0 ? Math.min(1, y / max) : 0;
     navProgress.style.transform = "scaleX(" + prog + ")";
     if (railBar) railBar.style.transform = "scaleY(" + prog + ")";
+    /* padrão de app no mobile: nav some descendo, volta subindo */
+    if (window.innerWidth < 1024) {
+      var menuOpen = mobmenu && mobmenu.classList.contains("open");
+      if (y > 160 && y > lastNavY + 4 && !menuOpen) nav.classList.add("nav-hide");
+      else if (y < lastNavY - 4 || y <= 160) nav.classList.remove("nav-hide");
+    } else {
+      nav.classList.remove("nav-hide");
+    }
+    lastNavY = y;
   }
   window.addEventListener("scroll", onNavScroll, { passive: true });
   onNavScroll();
@@ -575,14 +586,29 @@
     }
   }
 
-  /* ---------- trilho de capítulos ---------- */
+  /* ---------- trilho de capítulos + aba ativa da barra de app ---------- */
   var railNum = document.getElementById("railNum"), railName = document.getElementById("railName");
+  var abLinks = document.querySelectorAll(".appbar a[data-ab]");
+  /* cada seção acende a aba mais próxima na barra inferior */
+  var abZone = { topo: "topo", manifesto: "topo",
+    servicos: "servicos", "como-funciona": "servicos", virada: "servicos", diagnostico: "servicos",
+    cases: "cases", metodologia: "cases", numeros: "cases", depoimentos: "cases",
+    instagram: "cases", checklist: "cases",
+    "quem-somos": "faq", faq: "faq", localizacao: "faq", final: "faq" };
+  function abSet(zone) {
+    abLinks.forEach(function (a) {
+      a.classList.toggle("on", a.getAttribute("data-ab") === zone);
+    });
+  }
+  abSet("topo");
   if (railNum && railName && "IntersectionObserver" in window) {
     var railObs = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         railNum.textContent = e.target.getAttribute("data-rail-num");
         railName.textContent = e.target.getAttribute("data-rail-name");
+        var zone = abZone[e.target.id || (e.target.classList.contains("hero") ? "topo" : "")];
+        if (zone) abSet(zone);
       });
     }, { rootMargin: "-42% 0px -52% 0px" });
     var railExtra = { manifesto: "Manifesto", virada: "A Virada", final: "Aceleração" };
@@ -729,12 +755,14 @@
     });
   }
 
-  /* ---------- marquees infinitos (depoimentos + instagram) ---------- */
+  /* ---------- marquees infinitos (depoimentos + instagram) ----------
+     no celular viram carrossel de swipe com imã (scroll-snap) — sem clones */
+  var swipeMode = window.matchMedia("(max-width: 1023px) and (pointer: coarse)").matches;
   var marqueeStates = [];
   [["depoTrack", "depo-row", "depo-marquee"], ["instaTrack", "insta-row", "insta-marquee"]]
     .forEach(function (cfg) {
       var track = document.getElementById(cfg[0]);
-      if (!track || reducedMotion) return;
+      if (!track || reducedMotion || swipeMode) return;
       var row = track.querySelector("." + cfg[1]);
       var marquee = document.createElement("div");
       marquee.className = cfg[2];
